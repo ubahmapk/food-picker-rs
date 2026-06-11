@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./places.toml:/data/places.toml
+    environment:
+      PLACES_FILE: /data/places.toml
+    restart: unless-stopped
